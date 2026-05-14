@@ -33,7 +33,7 @@ Graph* createGraph() {
     {
         return NULL;
     }
-    nuevo->adjacencyMap=createMap(is_equal_string);
+    nuevo->adjacencyMap=map_create(is_equal_string);
     if(nuevo->adjacencyMap==NULL)
     {
         return NULL;
