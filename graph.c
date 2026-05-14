@@ -12,6 +12,7 @@
  *         ESTRUCTURAS INTERNAS
  * ========================================= */
 
+
 struct Graph {
     // Un solo mapa basta: Llave (char* label) -> Valor (List* de Edge*)
     Map* adjacencyMap; 
@@ -27,7 +28,17 @@ int is_equal_string(void *key1, void *key2) {
  * ========================================= */
 
 Graph* createGraph() {
-    return NULL;
+    Graph* nuevo=(Graph*)malloc(sizeof(Graph));
+    if(nuevo==NULL)
+    {
+        return NULL;
+    }
+    nuevo->adjacencyMap=createMap(is_equal_string);
+    if(nuevo->adjacencyMap==NULL)
+    {
+        return NULL;
+    }
+    return nuevo;
 }
 
 void addNode(Graph* g, const char* label) {
