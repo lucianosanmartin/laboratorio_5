@@ -56,7 +56,21 @@ void addNode(Graph* g, const char* label) {
 
 void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     if (!g || !src || !dest) return;
-
+    MapPair* pair=map_search(g->adjacencyMap,src);
+    if(pair==NULL)
+    {
+        return;
+    }
+    Edge* nuevaEdge=(Edge*)malloc(sizeof(Edge));
+    if(nuevaEdge==NULL)
+    {
+        return;
+    }
+    nuevaEdge->target=strdup(dest);
+    nuevaEdge->weight=weight;
+    List* listaEdges=(List*)pair->value;
+    list_pushBack(listaEdges,nuevaEdge);
+    return;
 }
 
 List* getEdges(Graph* g, const char* label) {
