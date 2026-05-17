@@ -90,8 +90,20 @@ List* getEdges(Graph* g, const char* label) {
 
 int getWeight(Graph* g, const char* label1, const char* label2) {
     if (!g || !label1 || !label2) return -1;
-
-    // Si no existe el origen o terminamos de iterar sin encontrar el destino
+    List* listaEdges=getEdges(g,label1);
+    if(listaEdges==NULL)
+    {
+        return -1;
+    }
+    Edge* edge=list_first(listaEdges);
+    while(edge!=NULL)
+        {
+            if(strcmp(edge->target,label2)==0)
+            {
+                return edge->weight;
+            }
+            edge=list_next(listaEdges);
+        }
     return -1; 
 }
 
