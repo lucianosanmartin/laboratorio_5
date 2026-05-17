@@ -48,7 +48,7 @@ void addNode(Graph* g, const char* label) {
     if(listaEdges==NULL) 
     {
         free(copialabel);
-        return NULL;
+        return;
     }
     map_insert(g->adjacencyMap,copialabel,listaEdges);
     free(copialabel);
