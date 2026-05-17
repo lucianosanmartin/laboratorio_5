@@ -51,8 +51,6 @@ void addNode(Graph* g, const char* label) {
         return;
     }
     map_insert(g->adjacencyMap,copialabel,listaEdges);
-    free(copialabel);
-    free(listaEdges);
     return;
 }
 
