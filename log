@@ -25,3 +25,16 @@ Thu May 14 08:00:10 PM UTC 2026:
  1 file changed, 1 insertion(+), 1 deletion(-)
  tests:  0|0
 23e4e2b
+Sun May 17 06:22:27 PM UTC 2026: 
+ graph.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addNode’:
+graph.c:51:16: error: ‘return’ with a value, in function returning void [-Wreturn-mismatch]
+   51 |         return NULL;
+      |                ^~~~
+graph.c:44:6: note: declared here
+   44 | void addNode(Graph* g, const char* label) {
+      |      ^~~~~~~
+19a1d06

@@ -43,7 +43,17 @@ Graph* createGraph() {
 
 void addNode(Graph* g, const char* label) {
     if (!g || !label) return;
-
+    char* copialabel=strdup(label);
+    List* listaEdges=list_create();
+    if(listaEdges==NULL) 
+    {
+        free(copialabel);
+        return NULL;
+    }
+    map_insert(g->adjacencyMap,copialabel,listaEdges);
+    free(copialabel);
+    free(listaEdges);
+    return;
 }
 
 void addEdge(Graph* g, const char* src, const char* dest, int weight) {
